@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 247 251 246;
+  --card: 255 255 255;
+  --ink: 16 36 26;
+  --muted: 79 101 89;
+  --line: 218 232 220;
+  --brand: 20 93 58;
+  --pop: 21 128 61;
+  --lime: 190 242 100;
+  --blossom-accent: #15693f;
+  --blossom-accent-contrast: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --paper: 10 20 15;
+  --card: 18 32 25;
+  --ink: 237 247 239;
+  --muted: 158 181 167;
+  --line: 40 63 50;
+  --brand: 17 78 49;
+  --pop: 163 230 53;
+  --lime: 190 242 100;
+  --blossom-accent: #86e0a6;
+  --blossom-accent-contrast: #08210f;
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+.fonts-wait body { visibility: hidden; }
+/* Las animaciones de entrada esperan a que la página se vea. */
+.fonts-wait .rise { animation-play-state: paused; }
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.02em; }
+
+/* Rótulo chico con una barrita de color. */
+.eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(var(--pop)); }
+.eyebrow::before { content: ''; width: 2rem; height: 0.375rem; flex-shrink: 0; border-radius: 99px; background: linear-gradient(90deg, #16a34a, #a3e635); }
+
+.rise { animation: rise 0.7s ease-out var(--delay, 0ms) backwards; }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+.reveal { opacity: 0; translate: 0 36px; transition: opacity 0.7s ease-out var(--delay, 0ms), translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms); }
+.reveal.is-seen { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  html { scroll-behavior: auto; }
+}
+/* Cinta de promociones: dos copias iguales que se desplazan media vuelta. */
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee-box:hover .marquee, .marquee-box:focus-within .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+/* Consultas frecuentes: tarjetas grandes y la abierta resaltada en verde. */
+.faq > div { display: flex; flex-direction: column; gap: 0.75rem; }
+.faq > div > div { border-radius: 1.5rem; border: 2px solid rgb(var(--line)) !important; background: rgb(var(--card)) !important; transition: border-color 0.2s, translate 0.2s; }
+.faq > div > div:hover { translate: 0.25rem 0; }
+.faq > div > div:has([aria-expanded="true"]) { border-color: var(--blossom-accent) !important; }
+.faq button { padding: 1.1rem 1.25rem; font-size: 1.05rem; font-weight: 700; }
+.faq button:hover { background: color-mix(in srgb, var(--blossom-accent) 12%, transparent) !important; }
+.faq button svg { height: 2rem; width: 2rem; padding: 0.4rem; border-radius: 99px; background: rgb(var(--line)); color: rgb(var(--ink)); }
+.faq button[aria-expanded='true'] svg { background: #bef264; color: #1a2e05; }
+.faq [role='region'] > div > div { padding: 0 1.25rem 1.25rem; font-size: 1rem; color: rgb(var(--muted)); }
+@media (prefers-reduced-motion: reduce) {
+  .faq > div > div:hover { translate: none; }
+}
+/* Todos los controles del encabezado miden lo mismo (40 px). */
+.header-controls button, .header-controls a { height: 2.5rem; padding-block: 0; }
+.header-controls [role='listbox'] button, .header-controls [role='menu'] button { height: auto; padding-block: 0.5rem; }
+.icon-control { display: inline-flex; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 0.75rem; border: 1px solid rgb(var(--line)); }
+.icon-control:hover { background: rgb(var(--paper)); }
+.icon-control:focus-visible { outline: 2px solid var(--blossom-accent); outline-offset: 2px; }
+/* Botón de éxito: aparece con un rebote y el tilde se dibuja. */
+.success-pop { animation: success-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.success-check { stroke-dasharray: 26; animation: success-check 0.5s ease-out 0.15s backwards; }
+@keyframes success-pop { from { opacity: 0; scale: 0.85; } }
+@keyframes success-check { from { stroke-dashoffset: 26; } }
+@media (prefers-reduced-motion: reduce) {
+  .success-pop, .success-check { animation: none; }
+}
+/* Encabezados institucionales: tablas, modales y panel lateral. */
+thead, thead tr, thead th { background: rgb(var(--brand)) !important; color: #fff !important; }
+thead th { font-family: var(--font-display), system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+thead th * { color: #fff !important; }
+
+[role='dialog'][aria-labelledby] { overflow: hidden; }
+[role='dialog'][aria-labelledby] > div:first-child { background: linear-gradient(120deg, #0d3b26, #15693f); border-bottom: 3px solid #bef264 !important; color: #fff; }
+[role='dialog'][aria-labelledby] > div:first-child :is(h2, h3) { color: #fff; font-family: var(--font-display), system-ui, sans-serif; font-weight: 700; }
+[role='dialog'][aria-labelledby] > div:first-child button { color: #fff; }
+[role='dialog'][aria-labelledby] > div:first-child button:hover { background: rgb(255 255 255 / 0.15) !important; }
+[role='alertdialog'] { border-top: 6px solid rgb(var(--brand)) !important; }
+
+/* Los documentos son siempre papel, y se imprimen con sus colores. */
+.certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+}
+
+/* Imprimir el diploma: la página queda del alto de una hoja y sin desborde, así nunca sale una segunda. */
+@media print {
+  html:has(.print-area), html:has(.print-area) body { width: 100%; height: 100% !important; min-height: 0 !important; overflow: hidden !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  body:has(.print-area) > *:not(:has(.print-area)) { display: none !important; }
+  /* El modal deja de ser una ventana: sin posición, desenfoque, bordes ni encabezado. */
+  body > div:has(.print-area), body > div:has(.print-area) div:has(.print-area) { position: static !important; display: block !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: none !important; backdrop-filter: none !important; transform: none !important; animation: none !important; }
+  body > div:has(.print-area) [role='dialog'] > div:not(:has(.print-area)) { display: none !important; }
+  /* Centrado y del mayor tamaño que entre, sea cual sea el papel y la orientación. */
+  .print-area { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .print-area > * { width: min(94vw, 132vh) !important; }
+  .print-area .shadow-xl { box-shadow: none; }
+}
