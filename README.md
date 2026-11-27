@@ -1,7 +1,7 @@
 # CodeSprout
 
 Academia de programación **de demostración**: oferta académica, inscripción, campus del estudiante y secretaría,
-en español e inglés. **[Ver el sitio](https://devboost-shop.vercel.app/)**
+en español e inglés. **[Ver el sitio](https://codesprout-academy.vercel.app/)**
 
 *A demo programming academy: course catalog, enrollment, student campus and registrar's office, in Spanish and English.*
 
