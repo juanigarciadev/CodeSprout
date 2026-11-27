@@ -1,81 +1,78 @@
 # CodeSprout
 
-Academia de programación **de demostración**: oferta académica, inscripción, campus del estudiante y secretaría,
-en español e inglés. **[Ver el sitio](https://codesprout-academy.vercel.app/)**
+A **demo** programming academy: course catalog, enrollment, student campus and registrar's office, in English and
+Spanish. **[Visit the site](https://codesprout-academy.vercel.app/en)**
 
-*A demo programming academy: course catalog, enrollment, student campus and registrar's office, in Spanish and English.*
+> The institution, teachers, fees, grades and certificates are fictional. Nothing is charged.
 
-> La institución, los docentes, los aranceles, las notas y los certificados son ficticios. No se cobra nada.
+![CodeSprout home page](docs/home.jpg)
 
-![Portada de CodeSprout](docs/portada.jpg)
+## How it works
 
-## Cómo funciona
+There is no server and no database. The catalog lives in the code, and everything a visitor does (enrollments, seats,
+progress, announcements) is stored in their own browser: nobody sees or changes anyone else's data.
 
-No hay servidor ni base de datos. El catálogo está en el código y todo lo que hace cada persona (inscripciones,
-vacantes, avance, anuncios) se guarda en su propio navegador: nadie ve ni modifica los datos de otro.
+Sign in is simulated: one button to enter as a **student** or as an **administrator**.
 
-El ingreso es simulado: se entra con un botón, como **estudiante** o como **administrador**.
+### The student's journey
 
-### El recorrido del estudiante
+1. Pick a course in the **catalog**, with search and filters by school and level.
+2. Add it to your enrollment and confirm. The seat is taken and you get a printable **proof of enrollment**.
+3. Study from **My campus**: progress, next lesson, achievements, weekly schedule, transcript and payments.
+4. Finish every lesson to get the **certificate**, in landscape and ready to print.
 
-1. Elegir una materia en la **oferta académica**, con buscador y filtros por escuela y nivel.
-2. Sumarla a la inscripción y confirmar. Se descuenta la vacante y queda una **constancia** imprimible.
-3. Cursarla desde **Mi campus**: avance, próxima clase, logros, horario semanal, analítico y pagos.
-4. Al completar todas las clases, obtener el **certificado**, apaisado y listo para imprimir.
+If a course runs out of seats, anyone can add more from the same notice, so the demo never gets stuck.
 
-Si una materia se queda sin vacantes, cualquiera puede agregarlas desde el mismo aviso, para que la demo nunca
-quede trabada.
+![Course catalog](docs/catalog.jpg)
+![Student campus](docs/campus.jpg)
+![Certificate of completion](docs/certificate.jpg)
 
-![Oferta académica](docs/oferta.jpg)
-![Mi campus](docs/campus.jpg)
-![Certificado de aprobación](docs/certificado.jpg)
+### The registrar's office
 
-### La secretaría
+- Revenue per month, enrollments per school, occupancy per course and low-seat alerts.
+- Editing the fee, seats and visibility of each course.
+- Enrollments with search, cancellation and CSV export.
+- Students, faculty, and announcements that show up in the ribbon at the top of the site.
 
-- Recaudación por mes, inscripciones por escuela, ocupación por materia y avisos de pocas vacantes.
-- Edición de arancel, vacantes y publicación de cada materia.
-- Inscripciones con búsqueda, anulación y exportación a CSV.
-- Estudiantes, docentes y anuncios que aparecen en la cinta superior del sitio.
+**"Load sample enrollments"** fills the dashboard with fictional data.
 
-Con **"Cargar inscripciones de ejemplo"** el tablero se llena de datos ficticios.
+![Registrar's dashboard](docs/registrar.jpg)
 
-![Secretaría académica](docs/secretaria.jpg)
+## From DevBoost to CodeSprout
 
-## De DevBoost a CodeSprout
-
-DevBoost fue mi primer proyecto en React: una tienda de cursos hecha para aprender el framework. Años después lo
-rehíce desde cero con las prácticas que uso hoy, y cambió de nombre y de identidad.
+DevBoost was my first React project: a course store built to learn the framework. Years later I rebuilt it from
+scratch with the practices I use today, and it got a new name and identity.
 
 | | DevBoost | CodeSprout |
 |---|---|---|
-| Idea | Tienda de cursos | Academia: escuelas, plan de estudios, correlativas, campus |
-| Marca | DevBoost | Verde, el escudo con un brote y "aprender haciendo" |
-| Base | Create React App, JavaScript | Next.js 15 (App Router), React 19, TypeScript |
-| Estilos | SASS y Material UI | Tailwind CSS y [Blossom UI](https://blossomui.vercel.app/), mi librería |
-| Datos | Firebase, escrito desde el navegador sin autenticación | En el navegador de cada visitante |
-| Idiomas | Uno | Español e inglés |
-| Tema | Claro | Claro, oscuro o el del sistema |
+| Idea | A course store | An academy: schools, curriculum, prerequisites, campus |
+| Brand | DevBoost | Green, a sprout on a crest, "learn by doing" |
+| Foundation | Create React App, JavaScript | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | SASS and Material UI | Tailwind CSS and [Blossom UI](https://blossomui.vercel.app/), my own library |
+| Data | Firebase, written from the browser without authentication | Each visitor's own browser |
+| Languages | English | English and Spanish |
+| Theme | Dark | Light, dark or system |
 
-La versión anterior se conserva en la rama [`devboost-legacy`](../../tree/devboost-legacy).
+The previous version is kept in the [`devboost-legacy`](../../tree/devboost-legacy) branch.
 
-## Detalles
+## Details
 
-- Páginas estáticas, una por idioma y materia.
-- Navegación optimista: el menú responde al instante y las pantallas con datos muestran un esqueleto con su misma
-  forma. La espera de esas pantallas es **simulada** (600 ms), porque no hay servidor.
-- Diseño para celular, con teclado y lectores de pantalla en cuenta, y respeto por "reducir movimiento".
+- Static pages, one per language and course.
+- Optimistic navigation: the menu responds at once and data screens show a skeleton shaped like their content. The
+  wait on those screens is **simulated** (600 ms), since there is no server.
+- Designed for phones, with keyboard and screen reader users in mind, and it respects "reduce motion".
 
-## Correrlo
+## Running it
 
-Hace falta Node 22.
+Requires Node 22.
 
 ```bash
 npm install
 npm run dev
 ```
 
-| Carpeta | Qué hay |
+| Folder | Contents |
 |---|---|
-| `src/app/[lang]` | Las rutas |
-| `src/components` | Las pantallas y sus piezas |
-| `src/lib` | Catálogo, textos, estado de la demo, tema y navegación |
+| `src/app/[lang]` | Routes |
+| `src/components` | Screens and their parts |
+| `src/lib` | Catalog, copy, demo state, theme and navigation |
